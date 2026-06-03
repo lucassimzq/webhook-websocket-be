@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "encore-mcp": {
+            "args": [
+                "mcp",
+                "run",
+                "--app=be-webhook-socket-6552"
+            ],
+            "command": "encore"
+        }
+    }
+}
