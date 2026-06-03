@@ -10,6 +10,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Webhook Playground — Lucas Sim",
   description: "Real-time financial transaction simulator with WebSocket event streaming",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({
