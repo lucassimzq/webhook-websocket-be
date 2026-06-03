@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* ── Variables (mirrors portfolio) ──────────────────────────── */
+:root {
+  --accent:        #4ade80;
+  --accent-dim:    rgba(74, 222, 128, 0.08);
+  --accent-border: rgba(74, 222, 128, 0.2);
+  --bg:            #0a0a0c;
+  --bg-card:       #111114;
+  --border:        #1c1c22;
+  --text-1:        #e4e4e7;
+  --text-2:        #a1a1aa;
+  --text-3:        #52525b;
+  --font:          'JetBrains Mono', monospace;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+html { color-scheme: dark; }
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text-1);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scanlines (matches portfolio) ─────────────────────────── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+}
+
+/* ── Keyframes ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes ws-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35); }
+  65%  { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(12px); }
+}
+
+.cursor-blink { animation: blink 1s step-end infinite; color: var(--accent); }
+.ws-ring { animation: ws-ring 0.5s ease-out; }
+.toast-enter { animation: slideIn 0.18s ease-out; }
+.toast-exit  { animation: toast-out 0.2s ease-in forwards; }

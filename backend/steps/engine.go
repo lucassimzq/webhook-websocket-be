@@ -60,7 +60,7 @@ var specs = []stepSpec{
 func processStep(jobID, stepID string, stepOrder int, sender, receiver string, amount float64) {
 	ctx := context.Background()
 
-	delay := time.Duration(800+rand.Intn(700)) * time.Millisecond
+	delay := 2 * time.Second
 	time.Sleep(delay)
 
 	spec := specs[stepOrder-1]
